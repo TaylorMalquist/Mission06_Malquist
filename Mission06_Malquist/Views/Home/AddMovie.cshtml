@@ -1,0 +1,68 @@
+﻿@model movie
+
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<h2>Add a Movie to Your Collection</h2>
+
+<form method="post">
+
+    <div>
+        <label asp-for="Category"></label>
+        <input asp-for="Category" required />
+    </div>
+
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" required />
+    </div>
+
+    <div>
+        <label asp-for="Year"></label>
+        <input asp-for="Year" type="number" required />
+    </div>
+
+    <div>
+        <label asp-for="Director"></label>
+        <input asp-for="Director" required />
+    </div>
+
+    <div>
+        <label asp-for="Rating"></label>
+        <select asp-for="Rating" required>
+            <option value="">-- Select Rating --</option>
+            <option>G</option>
+            <option>PG</option>
+            <option>PG-13</option>
+            <option>R</option>
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="Edited"></label>
+        <select asp-for="Edited">
+            <option value="">-- Select Option --</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="LentTo"></label>
+        <input asp-for="LentTo" />
+    </div>
+
+    <div>
+        <label asp-for="Notes"></label>
+        <input asp-for="Notes" maxlength="25" />
+        <small>Max 25 characters</small>
+    </div>
+
+    <br />
+
+    <button type="submit">Submit Movie</button>
+
+</form>
+
+<div asp-validation-summary="All"></div>
