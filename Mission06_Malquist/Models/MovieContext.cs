@@ -9,5 +9,7 @@ namespace Mission06_Malquist.Models
         }
 
         public DbSet<movie> Movies {  get; set; }
+
+        public DbSet<Category> Categories { get; set; }
     }
 }

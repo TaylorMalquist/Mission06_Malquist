@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Mission06_Malquist.Models;
 
 namespace Mission06_Malquist.Controllers
@@ -27,15 +28,80 @@ namespace Mission06_Malquist.Controllers
         [HttpGet]
         public IActionResult AddMovie()
         {
-            return View();
+
+            ViewBag.Categories = _movieContext.Categories
+                .OrderBy(x => x.CategoryName)
+                .ToList();
+
+            return View("AddMovie", new movie());
         }
+
         [HttpPost]
         public IActionResult AddMovie(movie response) 
         {
-            _movieContext.Movies.Add(response); //Add record to the database
+            if (ModelState.IsValid)
+            {
+                _movieContext.Movies.Add(response); //Add record to the database
+                _movieContext.SaveChanges();
+
+                return View("Confirmation");
+            }
+            else //Invalid Data
+            {
+                ViewBag.Categories = _movieContext.Categories
+                .OrderBy(x => x.CategoryName)
+                .ToList(); 
+
+                return View(response);
+            }
+        }
+
+        public IActionResult MovieCollection()
+        {
+            var movies = _movieContext.Movies.Include(x => x.Category).ToList();
+
+            return View(movies);
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var movieToEdit = _movieContext.Movies
+                .Single(x => x.movieId == id);
+
+            ViewBag.Categories = _movieContext.Categories
+                .OrderBy(x => x.CategoryName)
+                .ToList();
+
+            return View("AddMovie", movieToEdit);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(movie updatedInfo)
+        {
+            _movieContext.Update(updatedInfo);
             _movieContext.SaveChanges();
 
-            return View("Confirmation");
+            return RedirectToAction("MovieCollection");
+        }
+
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var recordToDelete = _movieContext.Movies
+                .Single(x => x.movieId == id);
+
+            return View(recordToDelete);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(movie movie)
+        {
+            _movieContext.Movies.Remove(movie);
+            _movieContext.SaveChanges();
+
+            return RedirectToAction("MovieCollection");
         }
     }
 }

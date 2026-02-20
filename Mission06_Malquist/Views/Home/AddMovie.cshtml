@@ -9,8 +9,19 @@
 <form method="post">
 
     <div>
-        <label asp-for="Category"></label>
-        <input asp-for="Category" required />
+        <input type="hidden" asp-for="movieId" />
+    </div>
+
+    <div>
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId">
+            <option value="">Select a Category:</option>
+            @*Iterate through each category id and display the category name*@
+            @foreach (Category c in ViewBag.Categories)
+            {
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
     </div>
 
     <div>
@@ -36,6 +47,13 @@
             <option>PG</option>
             <option>PG-13</option>
             <option>R</option>
+            <option>NR</option>
+            <option>TV-Y7</option>
+            <option>TV-G</option>
+            <option>TV-PG</option>
+            <option>TV-PG</option>
+            <option>TV-14</option>
+            <option></option>
         </select>
     </div>
 
@@ -58,11 +76,12 @@
         <input asp-for="Notes" maxlength="25" />
         <small>Max 25 characters</small>
     </div>
-
     <br />
 
     <button type="submit">Submit Movie</button>
 
+    <div asp-validation-summary="All"></div>
+
 </form>
 
-<div asp-validation-summary="All"></div>
+
